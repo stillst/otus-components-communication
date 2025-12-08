@@ -1,0 +1,12 @@
+<div class="hero-detail">
+  <h2>Детали героя</h2>
+  @if (hero(); as selectedHero) {
+    <div class="hero-card">
+      <h3>{{ selectedHero.name }}</h3>
+      <p><strong>Сила:</strong> {{ selectedHero.power }}</p>
+      <p><strong>Описание:</strong> {{ selectedHero.description }}</p>
+    </div>
+  } @else {
+    <p class="placeholder">Выберите героя из списка</p>
+  }
+</div>

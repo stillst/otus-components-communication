@@ -1,0 +1,12 @@
+<div class="hero-list">
+  <h2>Список героев</h2>
+  <ul>
+    @for (hero of heroes(); track hero.id) {
+      <li>
+        <button (click)="selectHero(hero)">
+          {{ hero.name }}
+        </button>
+      </li>
+    }
+  </ul>
+</div>

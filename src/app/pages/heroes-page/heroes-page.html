@@ -1,0 +1,16 @@
+<div class="heroes-page">
+  <h1>Выбор героя</h1>
+  <p class="subtitle">Демонстрация signal inputs и outputs</p>
+
+  <div class="content">
+    <!-- Передаём список героев через input -->
+    <!-- Получаем событие выбора через output -->
+    <app-hero-list
+      [heroes]="heroes()"
+      (heroSelected)="onHeroSelected($event)"
+    />
+
+    <!-- Передаём выбранного героя через input -->
+    <app-hero-detail [hero]="selectedHero()" />
+  </div>
+</div>

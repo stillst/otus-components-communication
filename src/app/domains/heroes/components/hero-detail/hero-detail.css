@@ -1,0 +1,29 @@
+.hero-detail {
+  padding: 1rem;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.hero-card {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fafafa;
+}
+
+.hero-card h3 {
+  margin: 0 0 0.5rem;
+  color: #333;
+}
+
+.hero-card p {
+  margin: 0.25rem 0;
+}
+
+.placeholder {
+  color: #666;
+  font-style: italic;
+}

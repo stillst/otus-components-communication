@@ -8,6 +8,9 @@ import { Hero } from 'app/domains/heroes/models/hero.model';
   styleUrl: './hero-detail.css'
 })
 export class HeroDetail {
-  // Signal Input - получаем выбранного героя от родителя (может быть undefined)
-  readonly hero = input<Hero | undefined>();
+  /*
+   * Signal Input - получаем выбранного героя от родителя
+   * (может быть undefined)
+   */
+  readonly hero = input.required<Hero | undefined>();
 }

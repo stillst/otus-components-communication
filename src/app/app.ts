@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { HeroesPage } from './pages/heroes-page/heroes-page';
+import { HeroesPage } from 'app/pages/heroes-page/heroes-page';
 
 @Component({
   selector: 'app-root',

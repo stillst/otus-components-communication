@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { Hero } from '../../models/hero.model';
+import { Hero } from 'app/domains/heroes/models/hero.model';
 
 @Component({
   selector: 'app-hero-list',

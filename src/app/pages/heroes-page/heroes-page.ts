@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Hero } from '../../domains/heroes/models/hero.model';
-import { HeroList } from '../../domains/heroes/components/hero-list/hero-list';
-import { HeroDetail } from '../../domains/heroes/components/hero-detail/hero-detail';
+import { Hero } from 'app/domains/heroes/models/hero.model';
+import { HeroList } from 'app/domains/heroes/components/hero-list/hero-list';
+import { HeroDetail } from 'app/domains/heroes/components/hero-detail/hero-detail';
 
 @Component({
   selector: 'app-heroes-page',

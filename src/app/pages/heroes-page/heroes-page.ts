@@ -7,54 +7,8 @@ import { HeroDetail } from 'app/domains/heroes/components/hero-detail/hero-detai
   selector: 'app-heroes-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [HeroList, HeroDetail],
-  template: `
-    <div class="heroes-page">
-      <h1>Выбор героя</h1>
-      <p class="subtitle">Демонстрация signal inputs и outputs</p>
-
-      <div class="content">
-        <!-- Передаём список героев через input -->
-        <!-- Получаем событие выбора через output -->
-        <app-hero-list
-          [heroes]="heroes()"
-          (heroSelected)="onHeroSelected($event)"
-        />
-
-        <!-- Передаём выбранного героя через input -->
-        <app-hero-detail [hero]="selectedHero()" />
-      </div>
-    </div>
-  `,
-  styles: `
-    .heroes-page {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.75rem;
-      color: #333;
-    }
-
-    .subtitle {
-      margin: 0.5rem 0 1.5rem;
-      color: #666;
-    }
-
-    .content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    @media (max-width: 600px) {
-      .content {
-        grid-template-columns: 1fr;
-      }
-    }
-  `
+  templateUrl: './heroes-page.html',
+  styleUrl: './heroes-page.css'
 })
 export class HeroesPage {
   // Состояние: список героев (mock данные)

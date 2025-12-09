@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { Hero } from 'app/domains/heroes/models/hero.model';
 import { HeroList } from 'app/domains/heroes/components/hero-list/hero-list';
 import { HeroDetail } from 'app/domains/heroes/components/hero-detail/hero-detail';
+import { HeroSettingsComponent } from 'app/domains/heroes/components/hero-settings/hero-settings';
 
 @Component({
   selector: 'app-heroes-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HeroList, HeroDetail],
+  imports: [HeroList, HeroDetail, HeroSettingsComponent],
   templateUrl: './heroes-page.html',
   styleUrl: './heroes-page.css'
 })
@@ -22,6 +23,9 @@ export class HeroesPage {
 
   // Состояние: выбранный герой
   readonly selectedHero = signal<Hero | undefined>(undefined);
+
+  // Состояние: уровень логирования
+  readonly logLevel = signal<'info' | 'debug'>('debug');
 
   // Обработчик события от дочернего компонента
   onHeroSelected(hero: Hero): void {

@@ -11,6 +11,11 @@
     />
 
     <!-- Передаём выбранного героя через input -->
-    <app-hero-detail [hero]="selectedHero()" />
+    <app-hero-detail
+      [hero]="selectedHero()"
+      [logLevel]="logLevel()"
+    />
+
+    <app-settings [(logLevel)]="logLevel" />
   </div>
 </div>

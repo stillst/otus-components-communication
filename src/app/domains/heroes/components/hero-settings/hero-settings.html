@@ -1,0 +1,28 @@
+<div class="settings-panel">
+  <h3>Настройки</h3>
+  <div class="control-group">
+    <p>Уровень логирования:</p>
+    <div class="radio-group">
+      <label>
+        <input
+          type="radio"
+          name="logLevel"
+          value="info"
+          [checked]="logLevel() === 'info'"
+          (change)="logLevel.set('info')"
+        >
+        Info
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="logLevel"
+          value="debug"
+          [checked]="logLevel() === 'debug'"
+          (change)="logLevel.set('debug')"
+        >
+        Debug
+      </label>
+    </div>
+  </div>
+</div>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, input, untracked } from '@angular/core';
 import { Hero } from 'app/domains/heroes/models/hero.model';
 
 @Component({
@@ -13,6 +13,9 @@ export class HeroDetail {
    * (может быть undefined)
    */
   readonly hero = input.required<Hero | undefined>();
+
+  /** Настройки логов — info или debug */
+  readonly logLevel = input<'info' | 'debug'>('debug');
 
   /*
    * Effect - реактивный side-effect
@@ -30,13 +33,25 @@ export class HeroDetail {
    * ⚠️ НЕ используйте effect() для:
    * - Изменения других сигналов (используйте computed())
    */
+  /**
+   * Effect перезапускается только при изменении hero().
+   * logLevel() читается через untracked(), чтобы НЕ триггерить эффект.
+   */
   readonly heroChangedEffect = effect(() => {
-    const currentHero = this.hero();
-    if (currentHero) {
-      console.log(`[Effect] Выбран герой: ${currentHero.name}`);
-      console.log(`[Effect] Его сила: ${currentHero.power}`);
-    } else {
-      console.log('[Effect] Герой не выбран');
+    const hero = this.hero();
+
+    // Читаем logLevel без подписки
+    const level = untracked(() => this.logLevel());
+
+    // Выбираем нужный метод логирования
+    const log = level === 'debug' ? console.warn : console.log;
+
+    if (!hero) {
+      log('[Effect] Герой сброшен');
+      return;
     }
+
+    log(`[Effect] Выбран герой: ${hero.name}`);
+    log(`[Effect] Сила героя: ${hero.power}`);
   });
 }

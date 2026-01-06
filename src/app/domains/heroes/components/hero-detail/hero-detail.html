@@ -2,8 +2,16 @@
   <h2>Детали героя</h2>
   @if (hero()) {
     <div class="hero-card">
-      <h3>{{ hero()?.name }}</h3>
+      <div class="hero-header">
+        <h3>{{ heroTitle() }}</h3>
+        <button (click)="onToggleFavorite()">
+          {{ isFavorite() ? 'Убрать из избранного' : 'В избранное' }}
+        </button>
+      </div>
+
+      <p><strong>Имя (Upper):</strong> {{ heroNameUpper() }}</p>
       <p><strong>Сила:</strong> {{ hero()?.power }}</p>
+      <p><strong>Статус:</strong> {{ heroStatus() }}</p>
       <p><strong>Описание:</strong> {{ hero()?.description }}</p>
     </div>
   } @else {

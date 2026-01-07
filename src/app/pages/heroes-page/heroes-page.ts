@@ -23,8 +23,20 @@ export class HeroesPage {
   // Состояние: выбранный герой
   readonly selectedHero = signal<Hero | undefined>(undefined);
 
+  // Состояние: имя избранного героя
+  readonly favoriteHeroName = signal<string | null>(null);
+
   // Обработчик события от дочернего компонента
   onHeroSelected(hero: Hero): void {
     this.selectedHero.set(hero);
+  }
+
+  // Переключение статуса избранного
+  onToggleFavorite(name: string): void {
+    if (this.favoriteHeroName() === name) {
+      this.favoriteHeroName.set(null);
+    } else {
+      this.favoriteHeroName.set(name);
+    }
   }
 }

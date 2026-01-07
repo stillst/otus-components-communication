@@ -41,7 +41,7 @@ export class HeroDetail {
     const hero = this.hero();
 
     // Читаем logLevel без подписки
-    const level = untracked(() => this.logLevel());
+    const level = untracked(this.logLevel);
 
     // Выбираем нужный метод логирования
     const log = level === 'debug' ? console.warn : console.log;

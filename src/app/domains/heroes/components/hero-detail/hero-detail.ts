@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, computed, effect, input, output} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, model } from '@angular/core';
 import { Hero } from 'app/domains/heroes/models/hero.model';
 
 @Component({
@@ -14,19 +14,19 @@ export class HeroDetail {
   readonly hero = input.required<Hero | undefined>();
 
   /*
-   * Второй Signal Input - для демонстрации зависимости от нескольких сигналов
+   * Model Input - избранный герой
    */
-  readonly isFavorite = input(false);
-
-  /*
-   * Signal Output - для переключения статуса избранного
-   */
-  readonly toggleFavorite = output<string>();
+  readonly favoriteHeroName = model.required<string | null>();
 
   /*
    * Computed Signal - трансформация данных
    */
   readonly heroNameUpper = computed(() => this.hero()?.name.toUpperCase() ?? '');
+
+  /*
+   * Computed Signal - избранный герой?
+   */
+  readonly isFavorite = computed(() => this.hero()?.name === this.favoriteHeroName())
 
   /*
    * Computed Signal - зависимость от нескольких input сигналов
@@ -46,9 +46,12 @@ export class HeroDetail {
   });
 
   onToggleFavorite(): void {
-    const name = this.hero()?.name;
-    if (name) {
-      this.toggleFavorite.emit(name);
+    const name = this.hero()?.name || null;
+
+    if (this.favoriteHeroName() === name) {
+      this.favoriteHeroName.set(null);
+    } else {
+      this.favoriteHeroName.set(name);
     }
   }
 

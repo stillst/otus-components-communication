@@ -30,13 +30,4 @@ export class HeroesPage {
   onHeroSelected(hero: Hero): void {
     this.selectedHero.set(hero);
   }
-
-  // Переключение статуса избранного
-  onToggleFavorite(name: string): void {
-    if (this.favoriteHeroName() === name) {
-      this.favoriteHeroName.set(null);
-    } else {
-      this.favoriteHeroName.set(name);
-    }
-  }
 }

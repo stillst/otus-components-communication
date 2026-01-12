@@ -13,8 +13,7 @@
     <!-- Передаём выбранного героя через input -->
     <app-hero-detail
       [hero]="selectedHero()"
-      [isFavorite]="selectedHero()?.name === favoriteHeroName()"
-      (toggleFavorite)="onToggleFavorite($event)"
+      [(favoriteHeroName)]="favoriteHeroName"
     />
   </div>
 </div>

@@ -1,6 +1,16 @@
 <div class="heroes-page">
-  <h1>Выбор героя</h1>
-  <p class="subtitle">Демонстрация signal inputs и outputs и effects</p>
+  <div class="header">
+    <div>
+      <h1>Выбор героя</h1>
+      <p class="subtitle">Демонстрация signal inputs и outputs и effects</p>
+    </div>
+    <button class="actions-button" (click)="openDropdown()">
+      Действия
+    </button>
+  </div>
+
+  <!-- Dropdown компонент - управляется через ViewChild -->
+  <app-actions-dropdown (actionSelected)="onActionSelected($event)" />
 
   <div class="content">
     <!-- Передаём список героев через input -->

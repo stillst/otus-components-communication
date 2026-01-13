@@ -1,12 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
 import { Hero } from 'app/domains/heroes/models/hero.model';
 import { HeroList } from 'app/domains/heroes/components/hero-list/hero-list';
 import { HeroDetail } from 'app/domains/heroes/components/hero-detail/hero-detail';
+import { ActionsDropdown, DropdownAction } from 'app/shared/components/actions-dropdown/actions-dropdown';
 
 @Component({
   selector: 'app-heroes-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HeroList, HeroDetail],
+  imports: [HeroList, HeroDetail, ActionsDropdown],
   templateUrl: './heroes-page.html',
   styleUrl: './heroes-page.css'
 })
@@ -26,8 +27,37 @@ export class HeroesPage {
   // Состояние: имя избранного героя
   readonly favoriteHeroName = signal<string | null>(null);
 
+  // ViewChild для получения ссылки на ActionsDropdown компонент
+  // Это позволяет вызывать методы дочернего компонента (open(), close())
+  readonly dropdown = viewChild.required(ActionsDropdown);
+
   // Обработчик события от дочернего компонента
   onHeroSelected(hero: Hero): void {
     this.selectedHero.set(hero);
+  }
+
+  // Метод для открытия dropdown через ViewChild
+  openDropdown(): void {
+    this.dropdown().open();
+  }
+
+  // Обработчик действий из dropdown
+  onActionSelected(action: DropdownAction): void {
+    switch (action) {
+      case 'reset-selection':
+        this.selectedHero.set(undefined);
+        break;
+      case 'clear-favorite':
+        this.favoriteHeroName.set(null);
+        break;
+      case 'add':
+        // Placeholder для будущей функциональности
+        console.log('Добавление нового героя');
+        break;
+      case 'export':
+        // Placeholder для будущей функциональности
+        console.log('Экспорт списка героев');
+        break;
+    }
   }
 }

@@ -1,0 +1,17 @@
+@if (isOpen()) {
+  <div class="dropdown-overlay" (click)="close()"></div>
+  <div class="dropdown-menu">
+    <button class="dropdown-item" type="button" (click)="handleAction('add')">
+      Добавить нового героя
+    </button>
+    <button class="dropdown-item" type="button" (click)="handleAction('export')">
+      Экспортировать список
+    </button>
+    <button class="dropdown-item" type="button" (click)="handleAction('reset-selection')">
+      Сбросить выбор
+    </button>
+    <button class="dropdown-item" type="button" (click)="handleAction('clear-favorite')">
+      Очистить избранное
+    </button>
+  </div>
+}

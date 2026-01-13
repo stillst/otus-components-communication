@@ -4,13 +4,22 @@
       <h1>Выбор героя</h1>
       <p class="subtitle">Демонстрация signal inputs и outputs и effects</p>
     </div>
-    <button class="actions-button" (click)="openDropdown()">
-      Действия
-    </button>
+    <div class="header-actions">
+      <button class="toggle-button" type="button" (click)="toggleDropdownVisibility()">
+        {{ isDropdownVisible() ? 'Скрыть' : 'Показать' }} Dropdown
+      </button>
+      <button class="actions-button" type="button" (click)="openDropdown()">
+        Действия
+      </button>
+    </div>
   </div>
 
   <!-- Dropdown компонент - управляется через ViewChild -->
-  <app-actions-dropdown (actionSelected)="onActionSelected($event)" />
+  <!-- Условный рендеринг: компонент появляется/исчезает из DOM -->
+  <!-- Effect будет реагировать на изменения viewChild -->
+  @if (isDropdownVisible()) {
+    <app-actions-dropdown (actionSelected)="onActionSelected($event)" />
+  }
 
   <div class="content">
     <!-- Передаём список героев через input -->

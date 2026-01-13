@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, signal, viewChild } from '@angular/core';
 import { Hero } from 'app/domains/heroes/models/hero.model';
 import { HeroList } from 'app/domains/heroes/components/hero-list/hero-list';
 import { HeroDetail } from 'app/domains/heroes/components/hero-detail/hero-detail';
@@ -27,18 +27,43 @@ export class HeroesPage {
   // Состояние: имя избранного героя
   readonly favoriteHeroName = signal<string | null>(null);
 
+  // Состояние: видимость dropdown компонента (для демонстрации effect с viewChild)
+  readonly isDropdownVisible = signal<boolean>(true);
+
   // ViewChild для получения ссылки на ActionsDropdown компонент
+  // Используем viewChild без required, так как компонент может отсутствовать в DOM
   // Это позволяет вызывать методы дочернего компонента (open(), close())
-  readonly dropdown = viewChild.required(ActionsDropdown);
+  readonly dropdown = viewChild(ActionsDropdown);
+
+  // Effect для демонстрации реакции на изменения viewChild
+  // Срабатывает когда компонент появляется/исчезает из DOM
+  private readonly dropdownViewChildEffect = effect(() => {
+    const dropdownRef = this.dropdown();
+    if (dropdownRef) {
+      console.log('✅ Dropdown компонент появился в DOM, ViewChild доступен');
+    } else {
+      console.log('❌ Dropdown компонент отсутствует в DOM, ViewChild = undefined');
+    }
+  });
+
+  // Метод для открытия dropdown через ViewChild
+  openDropdown(): void {
+    const dropdownRef = this.dropdown();
+    if (dropdownRef) {
+      dropdownRef.open();
+    } else {
+      console.warn('⚠️ Dropdown компонент не найден! Убедитесь, что компонент отрендерен в DOM.');
+    }
+  }
+
+  // Метод для переключения видимости dropdown компонента
+  toggleDropdownVisibility(): void {
+    this.isDropdownVisible.update(visible => !visible);
+  }
 
   // Обработчик события от дочернего компонента
   onHeroSelected(hero: Hero): void {
     this.selectedHero.set(hero);
-  }
-
-  // Метод для открытия dropdown через ViewChild
-  openDropdown(): void {
-    this.dropdown().open();
   }
 
   // Обработчик действий из dropdown

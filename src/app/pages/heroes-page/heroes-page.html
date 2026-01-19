@@ -8,9 +8,7 @@
       <button class="toggle-button" type="button" (click)="toggleDropdownVisibility()">
         {{ isDropdownVisible() ? 'Скрыть' : 'Показать' }} Dropdown
       </button>
-      <button class="actions-button" type="button" (click)="openDropdown()">
-        Действия
-      </button>
+      <button class="actions-button" type="button" (click)="openDropdown()">Действия</button>
     </div>
   </div>
 
@@ -24,15 +22,10 @@
   <div class="content">
     <!-- Передаём список героев через input -->
     <!-- Получаем событие выбора через output -->
-    <app-hero-list
-      [heroes]="heroes()"
-      (heroSelected)="onHeroSelected($event)"
-    />
+    <app-hero-list [heroes]="heroes()" (heroSelected)="onHeroSelected($event)" />
 
-    <!-- Передаём выбранного героя через input -->
-    <app-hero-detail
-      [hero]="selectedHero()"
-      [(favoriteHeroName)]="favoriteHeroName"
-    />
+    <div class="details-pane">
+      <router-outlet />
+    </div>
   </div>
 </div>

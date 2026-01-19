@@ -71,7 +71,15 @@ h1 {
 .content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 2rem;
+  align-items: start;
+}
+
+.details-pane {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  min-height: 200px;
 }
 
 @media (max-width: 600px) {

@@ -2,7 +2,7 @@
   <h2>Список героев</h2>
   <ul>
     @for (hero of heroes(); track hero.id) {
-      <li>
+      <li #hero>
         <button (click)="selectHero(hero)">
           {{ hero.name }}
         </button>

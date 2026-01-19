@@ -75,10 +75,17 @@ export class HeroesPage {
       case 'clear-favorite':
         this.favoriteHeroName.set(null);
         break;
-      case 'add':
-        // Placeholder для будущей функциональности
-        console.log('Добавление нового героя');
+      case 'add': {
+        const newHero: Hero = {
+          id: 6,
+          name: 'Киборг',
+          power: 'Технологии',
+          description: 'Получеловек-полумашина с кибернетическими улучшениями и встроенным оружием'
+        }
+
+        this.heroes.update((heroes: Hero[]) => ([...heroes, newHero]))
         break;
+      }
       case 'export':
         // Placeholder для будущей функциональности
         console.log('Экспорт списка героев');

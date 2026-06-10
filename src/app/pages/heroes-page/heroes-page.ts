@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {ChangeDetectionStrategy, Component, effect, signal} from '@angular/core';
 import { Hero } from 'app/domains/heroes/models/hero.model';
 import { HeroList } from 'app/domains/heroes/components/hero-list/hero-list';
 import { HeroDetail } from 'app/domains/heroes/components/hero-detail/hero-detail';
@@ -25,6 +25,10 @@ export class HeroesPage {
 
   // Состояние: имя избранного героя
   readonly favoriteHeroName = signal<string | null>(null);
+
+  readonly favoriteHeroNameChange = effect(() => {
+    console.log("favoriteHeroName", this.favoriteHeroName())
+  })
 
   // Обработчик события от дочернего компонента
   onHeroSelected(hero: Hero): void {
